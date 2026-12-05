@@ -2,7 +2,8 @@
 export type BookingStatus='confirmed'|'cancelled';
 export type HostStatus='NOT_STARTED'|'IN_PROGRESS'|'NEEDS_REVIEW'|'APPROVED'|'REJECTED';
 export type ReviewBooking={eventId:string;status:BookingStatus;reference:string;checkedIn:boolean};
-export type PreviewEvent={title:string;category:string;area:string;description:string;date:string;time:string;meeting:string;seats:number;price:number;policy:string;inclusions:string;rules:string;thumbnailId:string;status:'Draft'|'Published'|'Cancelled'|'Completed'};
+import type {CustomCover} from '../host/coverModel';
+export type PreviewEvent={id?:string;cover?:CustomCover;title:string;category:string;area:string;description:string;date:string;time:string;meeting:string;seats:number;price:number;policy:string;inclusions:string;rules:string;thumbnailId:string;status:'Draft'|'Published'|'Cancelled'|'Completed'};
 export const canCreateEvent=(kyc:HostStatus)=>kyc==='APPROVED';
 export const holdRemaining=(deadline:number,now:number)=>Math.max(0,Math.ceil((deadline-now)/1000));
 export const canBookPreview=(bookings:ReviewBooking[],eventId:string,seats:number,remaining:number)=>seats>0&&remaining>0&&!bookings.some(b=>b.eventId===eventId&&b.status==='confirmed');

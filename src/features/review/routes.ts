@@ -12,6 +12,7 @@ export const reviewRoutes=[
  {path:'/connect/:id',kind:'connect',label:'Stay in touch (P1)',group:'Attendee',sample:'/connect/coffee-1'},
  {path:'/account/privacy',kind:'accountRequests',label:'Data and privacy requests (P1)',group:'Attendee'},
  {path:'/hosts/sample',kind:'publicHost',label:'Public host profile (P1)',group:'Attendee'},
+ {path:'/preview/event/:id',kind:'previewEvent',label:'Host-created event preview',group:'Attendee',sample:'/preview/event/games-1'},
  {path:'/notifications',kind:'notifications',label:'Notifications',group:'Attendee'},
  {path:'/preferences',kind:'preferences',label:'Notification preferences',group:'Attendee'},
  {path:'/host',kind:'host',label:'Host dashboard',group:'Host'},
@@ -23,6 +24,7 @@ export const reviewRoutes=[
  {path:'/host/bookings',kind:'hostBookings',label:'Attendee list',group:'Host'},
  {path:'/host/checkin',kind:'checkin',label:'QR check-in preview',group:'Host'},
  {path:'/host/payouts',kind:'payouts',label:'Payout statements (deferred)',group:'Host'},
+ {path:'/host/promotions',kind:'promotions',label:'Promote an event',group:'Host'},
  {path:'/host/feedback',kind:'feedback',label:'Internal attendee feedback (P1)',group:'Host'},
  {path:'/admin',kind:'admin',label:'Admin overview (P1)',group:'Admin'},
  {path:'/admin/kyc',kind:'adminKyc',label:'KYC review queue',group:'Admin'},
@@ -31,6 +33,8 @@ export const reviewRoutes=[
  {path:'/admin/events',kind:'adminEvents',label:'Event moderation',group:'Admin'},
  {path:'/admin/finance',kind:'adminFinance',label:'Finance (deferred)',group:'Admin'},
  {path:'/admin/config',kind:'adminConfig',label:'Configuration',group:'Admin'},
+ {path:'/admin/covers',kind:'adminCovers',label:'Custom cover moderation',group:'Admin'},
+ {path:'/admin/promotions',kind:'adminPromotions',label:'Promotion review',group:'Admin'},
  {path:'/admin/audit',kind:'adminAudit',label:'Audit log',group:'Admin'},
 ] as const;
 export type ReviewKind=typeof reviewRoutes[number]['kind'];

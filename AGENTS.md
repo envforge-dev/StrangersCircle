@@ -27,3 +27,6 @@ Check type checking, tests, production build, keyboard access and responsive wid
 
 ## Owner decision — payment deferred
 Continue non-payment frontend only. Do not decide reservation-first vs full payment, commission, advances, refund amounts, payout timing or provider settlement. No fake payment actions. Keep finance routes explicitly deferred. Identity verification direction: Cashfree Secure ID / DigiLocker, alternate eligible document and liveness. No live provider or backend integration in this repo.
+
+## Owner addition — custom covers and advertising
+Allow moderated custom event covers and separate paid homepage event placements directly below the hero. Only approved active campaigns with server-confirmed advance ad payment may appear. No browser-controlled paid status or ticket-payment change. Ad prices, duration, billing provider and commercial terms are not approved yet.

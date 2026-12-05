@@ -5,3 +5,5 @@ Existing seeded sample bookings permit ticket, cancellation, attendance, reporti
 Before launch: real APIs, PWA offline strategy and security review, browser/visual QA, public SEO/social preview routing, role authorization and privacy enforcement remain integration work. No provider session or real payment operation was implemented.
 
 Second pass: added sold-out waitlist fixture, local host completion and cancellation with mandatory reason, PWA manifest and provisional square install icon. The original 180×72 header logo remains unchanged. Manifest is foundation only: installability, platform icon compatibility, service worker/offline cache, camera scanning and push still require implementation and testing. The browser suite includes sold-out waitlist and mutual-consent privacy tests. No financial actions were restored.
+
+Owner addition: optional moderated covers and advance-paid advertising placements are approved as frontend scope, separate from undecided event-ticket payments. See HOST_MEDIA_PROMOTIONS.md.
