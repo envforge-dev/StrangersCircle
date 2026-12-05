@@ -35,3 +35,5 @@ Allow moderated custom event covers and separate paid homepage event placements 
 Separate advertising fee paid in advance. Match only the host-selected neighbourhood, no fallback to other areas. Completed eligible campaigns with zero genuine attributed confirmed bookings receive full ad-fee refund; actual attribution/refunds enforced by backend. Do not finalize ticket payments or hardcode actual ad prices/duration.
 
 Approved homepage refinement: sponsored strip immediately below unchanged hero, only for exact selected area; neighbourhood discovery uses illustrated cards/search, original city assets, no external city photography or fabricated event counts. Preserve original header logo and navigation.
+
+Owner-approved event detail Design 2: dark black/white/lime presentation only on event details, category-matched illustrations, approved host-uploaded image overrides default; preserve the light homepage and all payment constraints.
