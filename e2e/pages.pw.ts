@@ -20,3 +20,46 @@ test('thumbnail category switch',async({page})=>{await page.goto('/#/host/thumbn
 
 test('sold-out waitlist preview',async({page})=>{await page.goto('/#/event/games-soldout');await page.getByRole('button',{name:'Join sample waitlist'}).click();await expect(page.getByRole('button',{name:'Leave sample waitlist'})).toBeVisible();await page.getByRole('button',{name:'Leave sample waitlist'}).click();await expect(page.getByRole('button',{name:'Join sample waitlist'})).toBeVisible();});
 test('mutual consent preview remains private',async({page})=>{await page.goto('/#/review');await page.getByLabel('Event timing').selectOption('2h after');await page.getByRole('link',{name:'Stay in touch (P1)'}).click();await page.getByRole('button',{name:'Opt in to stay in touch'}).click();await expect(page.getByText('Waiting for mutual consent.',{exact:false})).toBeVisible();});
+
+test('custom cover crop and moderation fallback',async({page})=>{
+ await page.goto('/#/admin/kyc');
+ await page.getByLabel('Reason (required)').fill('Sample identity review');
+ await page.getByRole('button',{name:'Apply preview action'}).click();
+ await page.goto('/#/host/edit?event=games-1');
+ await expect(page.getByLabel('Title',{exact:true})).toHaveValue('Board Game Social');
+ const encoded=await page.evaluate(()=>{const c=document.createElement('canvas');c.width=640;c.height=360;const x=c.getContext('2d')!;x.fillStyle='#e6fd55';x.fillRect(0,0,640,360);return c.toDataURL('image/png').split(',')[1];});
+ await page.getByLabel('Upload custom thumbnail').setInputFiles({name:'sample.png',mimeType:'image/png',buffer:Buffer.from(encoded,'base64')});
+ await page.getByRole('button',{name:'Use this crop'}).click();
+ await expect(page.getByText('Cover status: Pending moderation')).toBeVisible();
+ await page.getByRole('button',{name:'Save sample changes'}).click();
+ await page.goto('/#/');
+ await expect(page.locator('.promoted-card img').first()).not.toHaveAttribute('src',/^data:/);
+ await page.goto('/#/admin/covers');
+ await page.getByLabel('Reason (required)').fill('Original sample image');
+ await page.getByRole('button',{name:'Apply preview action'}).click();
+ await page.goto('/#/');
+ await expect(page.locator('.promoted-card img').first()).toHaveAttribute('src',/^data:image\/jpeg/);
+ await page.goto('/#/admin/covers');
+ await page.getByLabel('Cover decision').selectOption('Reject cover');
+ await page.getByLabel('Reason (required)').fill('Sample rejection');
+ await page.getByRole('button',{name:'Apply preview action'}).click();
+ await page.goto('/#/');
+ await expect(page.locator('.promoted-card img').first()).not.toHaveAttribute('src',/^data:/);
+});
+test('unpaid promotion does not appear even after moderation',async({page})=>{
+ await page.goto('/#/admin/kyc');
+ await page.getByLabel('Reason (required)').fill('Sample identity review');
+ await page.getByRole('button',{name:'Apply preview action'}).click();
+ await page.goto('/#/host/edit?event=demo-draft');
+ await page.getByRole('button',{name:'Preview publish (no live listing)'}).click();
+ await page.goto('/#/host/promotions?event=demo-draft');
+ await page.getByRole('button',{name:'Request promotion review'}).click();
+ await expect(page.getByText('Sample campaign request submitted for review.',{exact:false})).toBeVisible();
+ await page.goto('/#/admin/promotions');
+ await page.getByLabel('Reason (required)').fill('Sample campaign approved');
+ await page.getByRole('button',{name:'Apply preview action'}).click();
+ await expect(page.getByText('Awaiting verified advance payment',{exact:true})).toBeVisible();
+ await page.goto('/#/');
+ await expect(page.locator('.promoted-card')).toHaveCount(1);
+ await expect(page.locator('.promoted-card').first()).toContainText('Board Game Social');
+});
