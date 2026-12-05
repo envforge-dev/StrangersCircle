@@ -15,7 +15,7 @@ export const cities = [
   { id: 'delhi', label: 'Delhi', landmark: 'India Gate', live: false },
 ] as const;
 export interface EventSummary {
-  id: string; category: Category; title: string; area: string; date: string; time: string; price: number; seats: number; art: string;
+  id: string; category: Category; title: string; area: string; date: string; time: string; price: number; seats: number; art: string; thumbnailId?: string;
 }
 export function filterEvents(events: readonly EventSummary[], category: Category | 'all', query: string, maxPrice?: number) {
   const term = query.trim().toLowerCase();
