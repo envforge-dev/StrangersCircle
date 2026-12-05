@@ -7,4 +7,5 @@ export const fixtures: EventSummary[] = [
   {id:'wellness-1',category:'wellness',title:'Cubbon Park Slow Walk',area:'Cubbon Park',date:'Sun, 13 Dec',time:'8 AM – 10 AM',price:299,seats:7,art:'wellness-icon.png'},
   {id:'workshops-1',category:'workshops',title:'Clay & Coffee',area:'Indiranagar',date:'Sat, 12 Dec',time:'11 AM – 1 PM',price:799,seats:5,art:'workshops-icon.png'},
   {id:'dinner-1',category:'dinner',title:'Dinner with New Faces',area:'Church Street',date:'Sat, 12 Dec',time:'7 PM – 9 PM',price:899,seats:4,art:'dinner-icon.png'},
+  {id:'games-soldout',category:'games',title:'Chess & Conversation',area:'Indiranagar',date:'Sun, 13 Dec',time:'5 PM – 7 PM',price:399,seats:0,art:'games-icon.png'},
 ];

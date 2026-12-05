@@ -1,0 +1,19 @@
+{
+  "name": "StrangerCircle",
+  "short_name": "StrangerCircle",
+  "id": "./",
+  "start_url": "./#/",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "description": "Find small-group experiences in Bengaluru.",
+  "icons": [
+    {
+      "src": "brand/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
