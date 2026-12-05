@@ -33,20 +33,20 @@ test('custom cover crop and moderation fallback',async({page})=>{
  await expect(page.getByText('Cover status: Pending moderation')).toBeVisible();
  await page.getByRole('button',{name:'Save sample changes'}).click();
  await page.goto('/#/');
- await page.getByLabel('Choose your browsing area').selectOption('Koramangala');
+ await page.getByRole('button',{name:'Browse Koramangala',exact:true}).click();
  await expect(page.locator('.promoted-card img').first()).not.toHaveAttribute('src',/^data:/);
  await page.goto('/#/admin/covers');
  await page.getByLabel('Reason (required)').fill('Original sample image');
  await page.getByRole('button',{name:'Apply preview action'}).click();
  await page.goto('/#/');
- await page.getByLabel('Choose your browsing area').selectOption('Koramangala');
+ await page.getByRole('button',{name:'Browse Koramangala',exact:true}).click();
  await expect(page.locator('.promoted-card img').first()).toHaveAttribute('src',/^data:image\/jpeg/);
  await page.goto('/#/admin/covers');
  await page.getByLabel('Cover decision').selectOption('Reject cover');
  await page.getByLabel('Reason (required)').fill('Sample rejection');
  await page.getByRole('button',{name:'Apply preview action'}).click();
  await page.goto('/#/');
- await page.getByLabel('Choose your browsing area').selectOption('Koramangala');
+ await page.getByRole('button',{name:'Browse Koramangala',exact:true}).click();
  await expect(page.locator('.promoted-card img').first()).not.toHaveAttribute('src',/^data:/);
 });
 test('unpaid promotion does not appear even after moderation',async({page})=>{
@@ -65,10 +65,12 @@ test('unpaid promotion does not appear even after moderation',async({page})=>{
  await page.getByRole('button',{name:'Apply preview action'}).click();
  await expect(page.getByText('Awaiting verified advance payment',{exact:true})).toBeVisible();
  await page.goto('/#/');
- await page.getByLabel('Choose your browsing area').selectOption('Koramangala');
+ await page.getByRole('button',{name:'Browse Koramangala',exact:true}).click();
  await expect(page.locator('.promoted-card')).toHaveCount(1);
  await expect(page.locator('.promoted-card').first()).toContainText('Board Game Social');
 });
 
-test('area targeting hides mismatched paid ads',async({page})=>{await page.goto('/#/');await expect(page.locator('.promoted-card')).toHaveCount(0);await page.getByLabel('Choose your browsing area').selectOption('Whitefield');await expect(page.locator('.promoted-card')).toHaveCount(0);await page.getByLabel('Choose your browsing area').selectOption('Koramangala');await expect(page.locator('.promoted-card')).toHaveCount(1);await page.getByLabel('Choose your browsing area').selectOption('Indiranagar');await expect(page.locator('.promoted-card')).toHaveCount(0);});
+test('area targeting hides mismatched paid ads',async({page})=>{await page.goto('/#/');await expect(page.locator('.promoted-card')).toHaveCount(0);await page.getByRole('button',{name:'Browse Whitefield',exact:true}).click();await expect(page.locator('.promoted-card')).toHaveCount(0);await page.getByRole('button',{name:'Browse Koramangala',exact:true}).click();await expect(page.locator('.promoted-card')).toHaveCount(1);await page.getByRole('button',{name:'Browse Indiranagar',exact:true}).click();await expect(page.locator('.promoted-card')).toHaveCount(0);});
 test('refund guarantee distinguishes zero and positive finalized bookings',async({page})=>{await page.goto('/#/host/promotions');await expect(page.getByText('Eligible for 100% advertising fee refund',{exact:false})).toBeVisible();await expect(page.getByText('Advertising fee retained',{exact:false})).toBeVisible();await expect(page.getByText('No actual refund issued.',{exact:false})).toBeVisible();});
+
+test('neighbourhood search, selection and sponsored strip order',async({page})=>{await page.goto('/#/');await expect(page.getByRole('region',{name:'Sponsored events',exact:true})).toHaveCount(0);await page.getByRole('searchbox',{name:'Search neighbourhood'}).fill('white');await expect(page.getByRole('button',{name:'Browse Whitefield',exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'Browse Koramangala',exact:true})).toHaveCount(0);await page.getByRole('button',{name:'Browse Whitefield',exact:true}).click();await expect(page.getByRole('button',{name:'Browse Whitefield',exact:true})).toHaveAttribute('aria-pressed','true');await expect(page.getByRole('region',{name:'Sponsored events',exact:true})).toHaveCount(0);await page.getByRole('button',{name:'Browse Koramangala',exact:true}).click();await expect(page.getByRole('region',{name:'Sponsored events',exact:true})).toBeVisible();await expect(page.locator('.hero + .homepage-sponsored + .neighbourhood-panel')).toHaveCount(1);await page.getByRole('button',{name:'Clear area',exact:true}).click();await expect(page.getByRole('region',{name:'Sponsored events',exact:true})).toHaveCount(0);await page.getByRole('button',{name:'View all neighbourhoods',exact:false}).click();await expect(page.getByRole('button',{name:'Browse Hebbal',exact:true})).toBeVisible();});

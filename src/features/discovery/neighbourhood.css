@@ -1,0 +1,46 @@
+/* Homepage-only styles. Existing city cards, hero, logo and bottom navigation remain unchanged. */
+.main .neighbourhood-panel{padding:clamp(16px,3vw,30px);border:1px solid #e8ebd8;border-radius:26px;background:linear-gradient(180deg,#f8fce7 0%,#fff 76%);margin-bottom:32px;min-width:0}
+.neighbourhood-intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:16px;align-items:center}
+.neighbourhood-eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;margin:0 0 7px}
+.neighbourhood-intro h2{font-size:clamp(27px,4.1vw,46px);line-height:1.07;letter-spacing:-.055em;margin:0;overflow-wrap:anywhere}
+.neighbourhood-intro h2 mark{border-radius:8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.neighbourhood-description{font-size:15px;line-height:1.5;max-width:520px;color:#454545;margin:12px 0 0}
+.neighbourhood-landmark{display:flex;align-items:center;gap:8px;justify-content:flex-end;min-width:0}
+.neighbourhood-landmark img{width:min(60%,220px);height:100px;object-fit:contain;mix-blend-mode:multiply}
+.neighbourhood-city{border:1px solid var(--line);background:white;border-radius:100px;display:flex;align-items:center;gap:6px;min-height:44px;padding:8px 12px;font-size:13px;font-weight:650;white-space:nowrap}
+.neighbourhood-controls{display:flex;align-items:center;gap:16px;margin:24px 0;flex-wrap:wrap}
+.neighbourhood-search{display:flex;align-items:center;gap:10px;flex:1 1 280px;min-width:0;border:1px solid #c9cec0;border-radius:100px;padding:0 14px;background:#fff}
+.neighbourhood-search svg{width:20px;height:20px}.neighbourhood-search input{border:0;background:transparent;min-width:0;min-height:48px;padding:8px 0;outline:none}
+.neighbourhood-search:focus-within{outline:3px solid #465600;outline-offset:2px}
+.neighbourhood-selection{display:flex;gap:10px;align-items:center;font-size:13px;color:#454545;flex-wrap:wrap}
+.neighbourhood-selection button,.neighbourhood-list-head button{font:inherit;font-size:13px;font-weight:650;border:0;background:transparent;color:#111;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;padding:4px 0}
+.neighbourhood-list-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.neighbourhood-list-head h3{font-size:clamp(17px,2.4vw,24px);letter-spacing:-.035em;margin:0;line-height:1.15}
+.neighbourhood-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.neighbourhood-card{min-width:0;display:flex;flex-direction:column;align-items:flex-start;position:relative;background:#fff;border:1px solid #dededc;border-radius:18px;padding:10px 10px 13px;text-align:left;color:#111;font:inherit;cursor:pointer}
+.neighbourhood-card:hover{border-color:#111}.neighbourhood-card.is-selected{background:var(--lime);border-color:#111;box-shadow:0 0 0 1px #111}
+.neighbourhood-card .area-art{width:100%;height:auto;aspect-ratio:160/88;margin-bottom:5px;max-height:94px}
+.neighbourhood-card-copy{display:grid;gap:4px;width:100%;padding-right:23px;overflow-wrap:anywhere}
+.neighbourhood-card-copy strong{font-size:14px;line-height:1.2}.neighbourhood-card-copy small{font-size:11px;color:#505050}
+.neighbourhood-arrow{display:grid;place-items:center;position:absolute;bottom:12px;right:8px;width:24px;height:24px;border-radius:50%;background:var(--lime);font-weight:700}
+.neighbourhood-card.is-selected .neighbourhood-arrow{background:#111;color:white}
+.neighbourhood-privacy,.neighbourhood-empty{color:#62656b;font-size:12px;line-height:1.5;margin:14px 0 0}
+.main .homepage-sponsored{padding:14px;border:1px solid #dce7a9;background:#f8fce7;border-radius:22px;margin-bottom:20px;display:grid;grid-template-columns:minmax(145px,.7fr) minmax(0,3fr);gap:12px;align-items:center}
+.homepage-sponsored-heading{padding:4px 6px;display:grid;gap:7px}
+.homepage-sponsored-heading h2{font-size:23px;line-height:1.1;letter-spacing:-.045em;margin:0}
+.homepage-sponsored-heading p{font-size:13px;line-height:1.4;margin:0;color:#454545}
+.homepage-sponsored-heading svg{width:34px;height:34px}
+.homepage-sponsored-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;min-width:0}
+.homepage-sponsored-grid:has(> :only-child){grid-template-columns:minmax(0,1fr)}
+.homepage-sponsored-grid:has(> :nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+.homepage-sponsored .promoted-card{display:grid;grid-template-columns:1fr;gap:8px;align-items:start;padding:12px;position:relative;border-radius:16px;box-shadow:0 2px 5px #15151508;min-width:0;overflow:hidden}
+.homepage-sponsored .promoted-card img{width:100%;height:82px;object-fit:contain;border-radius:8px}
+.homepage-sponsored .promoted-card img.custom-cover{object-fit:cover}
+.homepage-sponsored .promoted-card h3{font-size:16px;line-height:1.2;margin:0 0 6px;letter-spacing:-.025em}
+.homepage-sponsored .promoted-card p{font-size:12px;line-height:1.35;margin:3px 0}
+.homepage-sponsored .sponsor-label{display:inline-flex;justify-self:start;padding:4px 8px;border-radius:100px;background:var(--lime);font-size:10px;letter-spacing:0;text-transform:none;color:#111}
+.sponsored-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px}.sponsored-footer strong{font-size:17px}.sponsored-footer span{background:#111;color:#fff;border-radius:50%;width:26px;height:26px;display:grid;place-items:center}
+.homepage-sponsored-grid:has(> :only-child) .promoted-card{grid-template-columns:minmax(100px,1fr) minmax(0,1.6fr);align-items:center}.homepage-sponsored-grid:has(> :only-child) .sponsor-label{grid-column:1/-1}
+@media(max-width:800px){.neighbourhood-landmark{flex-wrap:wrap}.neighbourhood-landmark img{width:100%;height:78px}.neighbourhood-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.main .homepage-sponsored{grid-template-columns:1fr}.homepage-sponsored-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){.main .neighbourhood-panel{border-radius:20px;padding:16px}.neighbourhood-intro{grid-template-columns:minmax(0,1fr) minmax(74px,25%);gap:8px}.neighbourhood-intro h2{font-size:29px}.neighbourhood-description{font-size:13px}.neighbourhood-landmark img{height:62px}.neighbourhood-city{font-size:11px;padding:5px 7px;gap:3px;min-height:40px}.neighbourhood-controls{margin:18px 0;gap:10px}.neighbourhood-selection{font-size:12px}.neighbourhood-list-head{align-items:center}.neighbourhood-list-head button{text-align:right;max-width:46%;font-size:12px}.neighbourhood-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.neighbourhood-card-copy strong{font-size:13px}.neighbourhood-card .area-art{max-height:76px}.homepage-sponsored-heading{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 10px}.homepage-sponsored-heading svg{grid-row:span 2}.homepage-sponsored-heading h2{font-size:20px}.homepage-sponsored-heading p{font-size:12px}.homepage-sponsored-grid,.homepage-sponsored-grid:has(> :nth-child(2):last-child){display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,82%);grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;padding:3px 2px 6px}.homepage-sponsored-grid .promoted-card{scroll-snap-align:start}.homepage-sponsored-grid:has(> :only-child){display:grid;grid-auto-flow:row;grid-template-columns:minmax(0,1fr);grid-auto-columns:auto;overflow:visible}.homepage-sponsored-grid:has(> :only-child) .promoted-card{grid-template-columns:minmax(76px,1fr) minmax(0,1.6fr)}}
+@media(max-width:360px){.neighbourhood-intro h2{font-size:25px}.neighbourhood-landmark img{height:50px}.neighbourhood-city{white-space:normal}.neighbourhood-card{padding:8px}.neighbourhood-card-copy{padding-right:19px}.neighbourhood-arrow{width:20px;height:20px;right:5px;bottom:9px}}
