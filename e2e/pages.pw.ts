@@ -33,17 +33,20 @@ test('custom cover crop and moderation fallback',async({page})=>{
  await expect(page.getByText('Cover status: Pending moderation')).toBeVisible();
  await page.getByRole('button',{name:'Save sample changes'}).click();
  await page.goto('/#/');
+ await page.getByLabel('Choose your browsing area').selectOption('Koramangala');
  await expect(page.locator('.promoted-card img').first()).not.toHaveAttribute('src',/^data:/);
  await page.goto('/#/admin/covers');
  await page.getByLabel('Reason (required)').fill('Original sample image');
  await page.getByRole('button',{name:'Apply preview action'}).click();
  await page.goto('/#/');
+ await page.getByLabel('Choose your browsing area').selectOption('Koramangala');
  await expect(page.locator('.promoted-card img').first()).toHaveAttribute('src',/^data:image\/jpeg/);
  await page.goto('/#/admin/covers');
  await page.getByLabel('Cover decision').selectOption('Reject cover');
  await page.getByLabel('Reason (required)').fill('Sample rejection');
  await page.getByRole('button',{name:'Apply preview action'}).click();
  await page.goto('/#/');
+ await page.getByLabel('Choose your browsing area').selectOption('Koramangala');
  await expect(page.locator('.promoted-card img').first()).not.toHaveAttribute('src',/^data:/);
 });
 test('unpaid promotion does not appear even after moderation',async({page})=>{
@@ -53,6 +56,8 @@ test('unpaid promotion does not appear even after moderation',async({page})=>{
  await page.goto('/#/host/edit?event=demo-draft');
  await page.getByRole('button',{name:'Preview publish (no live listing)'}).click();
  await page.goto('/#/host/promotions?event=demo-draft');
+ await page.getByLabel('Advertising target area').selectOption('Indiranagar');
+ await page.getByText('I understand the sample zero-bookings guarantee', {exact:false}).click();
  await page.getByRole('button',{name:'Request promotion review'}).click();
  await expect(page.getByText('Sample campaign request submitted for review.',{exact:false})).toBeVisible();
  await page.goto('/#/admin/promotions');
@@ -60,6 +65,10 @@ test('unpaid promotion does not appear even after moderation',async({page})=>{
  await page.getByRole('button',{name:'Apply preview action'}).click();
  await expect(page.getByText('Awaiting verified advance payment',{exact:true})).toBeVisible();
  await page.goto('/#/');
+ await page.getByLabel('Choose your browsing area').selectOption('Koramangala');
  await expect(page.locator('.promoted-card')).toHaveCount(1);
  await expect(page.locator('.promoted-card').first()).toContainText('Board Game Social');
 });
+
+test('area targeting hides mismatched paid ads',async({page})=>{await page.goto('/#/');await expect(page.locator('.promoted-card')).toHaveCount(0);await page.getByLabel('Choose your browsing area').selectOption('Whitefield');await expect(page.locator('.promoted-card')).toHaveCount(0);await page.getByLabel('Choose your browsing area').selectOption('Koramangala');await expect(page.locator('.promoted-card')).toHaveCount(1);await page.getByLabel('Choose your browsing area').selectOption('Indiranagar');await expect(page.locator('.promoted-card')).toHaveCount(0);});
+test('refund guarantee distinguishes zero and positive finalized bookings',async({page})=>{await page.goto('/#/host/promotions');await expect(page.getByText('Eligible for 100% advertising fee refund',{exact:false})).toBeVisible();await expect(page.getByText('Advertising fee retained',{exact:false})).toBeVisible();await expect(page.getByText('No actual refund issued.',{exact:false})).toBeVisible();});

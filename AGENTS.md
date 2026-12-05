@@ -30,3 +30,6 @@ Continue non-payment frontend only. Do not decide reservation-first vs full paym
 
 ## Owner addition — custom covers and advertising
 Allow moderated custom event covers and separate paid homepage event placements directly below the hero. Only approved active campaigns with server-confirmed advance ad payment may appear. No browser-controlled paid status or ticket-payment change. Ad prices, duration, billing provider and commercial terms are not approved yet.
+
+## CircleBoost owner correction
+Separate advertising fee paid in advance. Match only the host-selected neighbourhood, no fallback to other areas. Completed eligible campaigns with zero genuine attributed confirmed bookings receive full ad-fee refund; actual attribution/refunds enforced by backend. Do not finalize ticket payments or hardcode actual ad prices/duration.

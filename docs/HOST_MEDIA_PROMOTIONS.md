@@ -8,3 +8,5 @@ Verified host chooses a published event → submits a sample request → admin m
 Open /#/review. Host verification → sample consent/selfie → admin KYC approve; Host → Create event → custom image crop → save sample event; Admin → Custom cover moderation; Host → Manage events → preview publish; Host → Promote an event → request review; Admin → Promotion review. Homepage shows only the preloaded fixture, visibly Sponsored · Demo. See tests/mediaPromotion.test.ts. Tests authored; build and browser verification remain pending.
 
 Each editable event now has its own ID-based editor link and promotion shortcut. Browser tests added for cover crop/moderation/fallback and approved-but-unpaid placement rejection. npm registry access rechecked: DNS EAI_AGAIN; browser suite not run.
+
+Latest owner correction: exact neighbourhood targeting and zero-eligible-bookings full ad refund. See [CircleBoost plan](CIRCLEBOOST_PLAN.md); it supersedes earlier unspecified ad refund terms.
