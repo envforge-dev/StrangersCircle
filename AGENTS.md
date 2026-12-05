@@ -24,3 +24,6 @@ Use typed request/response models; agree contracts with backend team before inte
 
 ## Verification
 Check type checking, tests, production build, keyboard access and responsive widths. Report missing dependencies, API contracts and unexecuted tests honestly. No Figma changes without an explicit request.
+
+## Owner decision — payment deferred
+Continue non-payment frontend only. Do not decide reservation-first vs full payment, commission, advances, refund amounts, payout timing or provider settlement. No fake payment actions. Keep finance routes explicitly deferred. Identity verification direction: Cashfree Secure ID / DigiLocker, alternate eligible document and liveness. No live provider or backend integration in this repo.

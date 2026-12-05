@@ -1,0 +1,21 @@
+import {useState} from 'react';
+import {Link} from 'react-router-dom';
+import type {HostStatus} from '../review/reviewModel';
+import './verification.css';
+
+const labels:Record<HostStatus,string>={NOT_STARTED:'Not started',IN_PROGRESS:'In progress',NEEDS_REVIEW:'Under review',APPROVED:'Approved (sample)',REJECTED:'Verification unsuccessful'};
+export function HostVerification({status,onStatus}:{status:HostStatus;onStatus:(status:HostStatus)=>void}){
+ const [method,setMethod]=useState<'digilocker'|'alternative'>('digilocker');
+ const [consent,setConsent]=useState(false);
+ const [stage,setStage]=useState<'identity'|'selfie'>('identity');
+ const [issue,setIssue]=useState('');
+ const start=()=>{if(!consent){setIssue('Please review and accept the sample consent first.');return;}setIssue('');onStatus('IN_PROGRESS');setStage('selfie');};
+ const reset=()=>{onStatus('NOT_STARTED');setStage('identity');setConsent(false);setIssue('');};
+ return <div className="verify-layout"><aside className="verify-art"><img src={import.meta.env.BASE_URL+'brand/hero.png'} alt=""/><h2>Real people.<br/>Safer circles.</h2><p>Identity checks help build trust. They do not guarantee safety.</p></aside><div className="verify-body"><Link to="/host">← Host studio</Link><h1 className="page-title">Verify your identity</h1><p className="notice">Development preview only. Cashfree Secure ID and DigiLocker are the selected integration direction; no provider session is live.</p><section className="review-panel"><h2>Verification status</h2><p role="status" className="verify-status">{labels[status]}</p><p>Government identity and live selfie matching. Do not enter real identity information or upload documents here.</p></section>
+ {(status==='NOT_STARTED'||status==='REJECTED')&&<section className="review-panel"><h2>1. Choose an identity method</h2><label className="review-check"><input type="radio" name="identity" checked={method==='digilocker'} onChange={()=>setMethod('digilocker')}/>DigiLocker — consented government-issued document</label><label className="review-check"><input type="radio" name="identity" checked={method==='alternative'} onChange={()=>setMethod('alternative')}/>Alternative approved identity document</label><label className="review-check"><input type="checkbox" checked={consent} onChange={e=>{setConsent(e.target.checked);setIssue('');}}/>I understand this is a sample consent screen. Real provider consent and privacy terms are pending approval.</label><button type="button" className="button" disabled={!consent} onClick={start}>{method==='digilocker'?'Preview DigiLocker consent':'Preview alternative verification'}</button></section>}
+ {status==='IN_PROGRESS'&&<section className="review-panel"><h2>2. Live selfie verification</h2><p>{stage==='selfie'?'Sample document consent completed.':'Sample verification session resumed.'} The provider will handle liveness and face matching. No camera capture occurs here.</p><button type="button" className="button" onClick={()=>onStatus('NEEDS_REVIEW')}>Preview selfie check</button><button type="button" className="verify-link" onClick={reset}>Cancel sample session</button></section>}
+ {status==='NEEDS_REVIEW'&&<section className="review-panel"><h2>3. Await a decision</h2><p>Provider outcome requires sample Trust review. The browser cannot approve its own identity check.</p><Link className="button" to="/admin/kyc">Open sample admin review</Link></section>}
+ {status==='APPROVED'&&<section className="review-panel"><h2>Identity approved in preview</h2><p>Explore the event creation interface. Live publishing, payout verification and real host permissions remain unavailable.</p><Link className="button" to="/host/create">Create sample event →</Link></section>}
+ {status==='REJECTED'&&<p className="notice">Try an alternative identity method or contact support after the service is integrated.</p>}{issue&&<p role="alert">{issue}</p>}
+ <p className="notice">No Aadhaar numbers, document copies, passwords, selfies or bank details are collected by this screen. Payment and payout verification are deferred.</p></div></div>;
+}

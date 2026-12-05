@@ -19,3 +19,6 @@ Source and test files added; dependency installation and full React build/test/b
 
 ## Review all current pages
 Run the dev server and open `/#/review` (or click Host → Review all pages). The review directory includes sample workflows across attendee, host and admin. Read [Page review instructions](docs/PAGE_REVIEW.md). Install browser binaries using `npx playwright install chromium`; execute `npm run test:e2e`. All preview pages are intentionally development-only. Current tests are unexecuted until dependency installation succeeds.
+
+## Latest owner decision
+Payment model deferred. The earlier checkout mock and settlement examples have been disabled; use sample bookings for non-payment workflows. See [current scope](docs/NON_PAYMENT_SCOPE.md) and [review guide](docs/PAGE_REVIEW.md).
