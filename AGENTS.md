@@ -36,4 +36,4 @@ Separate advertising fee paid in advance. Match only the host-selected neighbour
 
 Approved homepage refinement: sponsored strip immediately below unchanged hero, only for exact selected area; neighbourhood discovery uses illustrated cards/search, original city assets, no external city photography or fabricated event counts. Preserve original header logo and navigation.
 
-Owner-approved event detail Design 2: dark black/white/lime presentation only on event details, category-matched illustrations, approved host-uploaded image overrides default; preserve the light homepage and all payment constraints.
+Owner-approved latest event reference: warm off-white background, lime illustrated hero, black price/Join event strip, horizontal icon itinerary, host card and highlights. Same layout across categories; original category artwork or approved host-uploaded cover. Supersedes dark Design 2. Preserve the homepage and all payment constraints.
