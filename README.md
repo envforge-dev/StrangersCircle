@@ -15,3 +15,7 @@ Production catalog remains explicitly unavailable until backend API contracts ar
 ## Verification status
 
 Source and test files added; dependency installation and full React build/test/browser checks are pending because the authoring environment cannot resolve registry.npmjs.org. Do not claim the tests passed until they run. See docs/ROADMAP.md and docs/API_CONTRACT.md.
+
+
+## Review all current pages
+Run the dev server and open `/#/review` (or click Host → Review all pages). The review directory includes sample workflows across attendee, host and admin. Read [Page review instructions](docs/PAGE_REVIEW.md). Install browser binaries using `npx playwright install chromium`; execute `npm run test:e2e`. All preview pages are intentionally development-only. Current tests are unexecuted until dependency installation succeeds.
